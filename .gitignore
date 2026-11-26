@@ -1,0 +1,189 @@
+# ==============================================================================
+# T.A.R.G.E.T — Root .gitignore
+# Monorepo: Frontend (Vite + React + TS), App_Frontend (Expo + React Native),
+#           Backend (Planned: Node.js/Express + Python/FastAPI + PostGIS/Redis)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Secrets, Environment Variables & Signing Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Certificates, Private Keys & Signing Keystores
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p8
+*.p12
+*.jks
+*.keystore
+# Keep the template React Native debug keystore referenced by android/app/build.gradle
+!App_Frontend/android/app/debug.keystore
+*.mobileprovision
+
+# Cloud / Firebase / Service Account Credentials
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*credentials*.json
+.secrets/
+secrets/
+
+# ------------------------------------------------------------------------------
+# 2. Large Video Media (> 100 MB) & Runtime Uploads
+# ------------------------------------------------------------------------------
+# Exceeds GitHub's 100 MB file size limit (~124.4 MB / 130,436,644 bytes).
+# (web_login.mp4 ~67.9 MB and app_login.mp4 ~57.9 MB remain under 100 MB.)
+Frontend/src/assets/Land_vid_01.mp4
+
+# Local object storage / proof-of-work image uploads (TRD §3.5, §4.3)
+uploads/
+
+# ------------------------------------------------------------------------------
+# 3. AI / ML Model Weights & Inference Artifacts (YOLOv8, U-Net, ONNX)
+# ------------------------------------------------------------------------------
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.weights
+*.h5
+*.tflite
+*.mlmodel
+*.pb
+
+# ------------------------------------------------------------------------------
+# 4. Node.js, Vite, React & TypeScript (Frontend / App_Frontend / Backend)
+# ------------------------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
+out/
+.vite/
+*.tsbuildinfo
+.eslintcache
+.oxlintcache
+coverage/
+.nyc_output/
+*.local
+
+# Package Manager Debug Logs & Caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+
+# ------------------------------------------------------------------------------
+# 5. Expo, React Native, Android & iOS Native Artifacts (App_Frontend)
+# ------------------------------------------------------------------------------
+.expo/
+.expo-shared/
+web-build/
+*.orig.*
+*.jsbundle
+.metro-health-check*
+
+# Android / Gradle
+.gradle/
+local.properties
+.cxx/
+.kotlin/
+*.iml
+*.hprof
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+
+# iOS / Xcode
+ios/Pods/
+ios/build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+.xcode.env.local
+
+# ------------------------------------------------------------------------------
+# 6. Python, FastAPI & Virtual Environments (Planned Backend AI Service)
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+Backend/env/
+*.egg-info/
+.eggs/
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ------------------------------------------------------------------------------
+# 7. Databases, Dumps & In-Memory Stores (PostgreSQL/PostGIS, Redis, SQLite)
+# ------------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.rdb
+dump.rdb
+pgdata/
+*.dump
+*.bak
+*.sql.gz
+
+# ------------------------------------------------------------------------------
+# 8. OS, IDE & Temporary Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+tmp/
+temp/
+.cache/
